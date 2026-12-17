@@ -42,4 +42,4 @@ The controller servlet maps incoming requests to actions on the `Model`, which u
 
 ## Note
 
-The repository currently contains hardcoded database credentials in `DBManager.java`. These should be moved to environment variables or an external config file and rotated, since anything committed to git should be considered exposed.
+Database credentials are read from the `WEBSHOP_DB_URL`, `WEBSHOP_DB_USERNAME`, and `WEBSHOP_DB_PASSWORD` environment variables (see `DBManager.java`). If you previously had hardcoded credentials committed, rotate them — anything in git history should be considered exposed.

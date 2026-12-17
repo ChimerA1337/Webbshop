@@ -4,13 +4,21 @@ import java.io.IOException;
 import java.sql.*;
 
 public class DBManager {
-    private static final String URL = "jdbc:postgresql://aws-1-eu-west-1.pooler.supabase.com:5432/postgres?sslmode=require";
-    private static final String USERNAME = "postgres.bjpawpwxkskfocseqzvc";
-    private static final String PASSWORD = "MantuFirni#123";
+    private static final String URL = System.getenv("WEBSHOP_DB_URL");
+    private static final String USERNAME = System.getenv("WEBSHOP_DB_USERNAME");
+    private static final String PASSWORD = System.getenv("WEBSHOP_DB_PASSWORD");
 
     private Connection dbConnection;
 
+    private static void requireConfig() {
+        if (URL == null || USERNAME == null || PASSWORD == null) {
+            throw new IllegalStateException(
+                "Database is not configured. Set WEBSHOP_DB_URL, WEBSHOP_DB_USERNAME and WEBSHOP_DB_PASSWORD environment variables.");
+        }
+    }
+
     public boolean connect() throws SQLException {
+        requireConfig();
         try {
             Class.forName("org.postgresql.Driver");
             dbConnection = DriverManager.getConnection(URL, USERNAME, PASSWORD);
@@ -27,6 +35,7 @@ public class DBManager {
     }
 
     public static Connection openConnection() throws SQLException {
+        requireConfig();
         return DriverManager.getConnection(URL, USERNAME, PASSWORD);
     }
 
